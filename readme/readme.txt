@@ -92,7 +92,7 @@ Configuration is via JSON file: settings/exterminal.json (legacy plugins.ini sup
   • codepage_windows - Windows console code page: auto, 850, 866, 65001
 
 [JSON config location]
-  • ~/.config/cudatext/py/cuda_exterminal_plus/exterminal.json
+  • ~/.config/cudatext/py/cuda_exterminal_plus/cuda_exterminal_plus.json
   • ~/.config/cudatext/py/cuda_exterminal_plus/lang/ru_RU/cuda_exterminal_plus.po (Russian translation)
 
 ------------
