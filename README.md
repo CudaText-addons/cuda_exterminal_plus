@@ -16,7 +16,7 @@ Advantages over Terminal+ plugin:
 
 # Configuration file
 
-Menu item "Options / Settings-plugins / ExTerminalPlus / Config" opens JSON config `settings/exterminal_plus.json`.
+Menu item "Options / Settings-plugins / ExTerminalPlus / Config" opens JSON config `settings/cuda_exterminal_plus.json`.
 Legacy `plugins.ini` `[exterminal_plus]` section is also read for backward compatibility.
 
 Setting               | Possible values            | Description

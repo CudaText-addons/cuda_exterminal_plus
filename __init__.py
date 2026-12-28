@@ -290,7 +290,7 @@ ini = os.path.join(app_path(APP_DIR_SETTINGS), 'plugins.ini')
 section = 'exterminal_plus'
 
 # Json config file in CudaText user profile directory
-json_cfg = os.path.join(app_path(APP_DIR_SETTINGS), 'exterminal_plus.json')
+json_cfg = os.path.join(app_path(APP_DIR_SETTINGS), 'cuda_exterminal_plus.json')
 
 
 def _base_name(s):
