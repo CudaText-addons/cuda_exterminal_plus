@@ -1,0 +1,53 @@
+[info]
+title=ExTerminalPlus
+desc=Mimics real interactive terminal behaviour. You can use console apps like nano/vim/etc. Resides in a bottom panel.
+type=cudatext-plugin
+subdir=cuda_exterminal_plus
+homepage=https://github.com/CudaText-addons/cuda_exterminal_plus
+
+[item0]
+section=events
+events=on_sidebar_popup,on_state~
+
+[item1]
+section=commands
+caption=ExTerminalPlus\Config
+method=config
+menu=o
+
+
+[item2]
+section=commands
+caption=ExTerminalPlus\New terminal
+method=new
+
+[item3]
+section=commands
+caption=ExTerminalPlus\Close all terminals
+method=close_all
+
+[item4]
+section=commands
+caption=ExTerminalPlus\Run selection from editor
+method=run_selection
+
+[item5]
+section=commands
+caption=ExTerminalPlus\Run current file
+method=run_current_file
+
+[item6]
+section=commands
+caption=ExTerminalPlus\Toggle focus terminal/editor
+method=toggle_focus
+
+[item7]
+section=commands
+caption=ExTerminalPlus\CD to current file's directory
+method=cd_current_file_directory
+
+[bottombar1]
+hint=ExTerminalPlus
+icon={dir}/icons/ex_terminal_0.png
+method=open
+menu=-|Close all terminals|-

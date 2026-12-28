@@ -1,0 +1,109 @@
+# Russian translation for cuda_exterminal_plus.
+# Copyright (C) YEAR ORGANIZATION
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cuda_exterminal_plus 1.0\n"
+"POT-Creation-Date: 2026-12-28 19:36+0500\n"
+"PO-Revision-Date: 2026-12-28 19:36+0500\n"
+"Last-Translator: ashed <ashed@ashed.com>\n"
+"Language-Team: Russian <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: __init__.py:1177
+msgid " ⚙️ Configuration"
+msgstr " ⚙️ Конфигурация"
+
+#: __init__.py:1173
+msgid " ❌ Close ALL terminals ❌ "
+msgstr " ❌ Закрыть ВСЕ терминалы ❌ "
+
+#: __init__.py:1178
+msgid " ❌ Close selected terminal"
+msgstr " ❌ Закрыть выбранный терминал"
+
+#: __init__.py:1129
+msgid " 💻 New terminal"
+msgstr " 💻 Новый терминал"
+
+#: __init__.py:1159
+msgid "Auto (detected)"
+msgstr "Авто (детект)"
+
+#: __init__.py:1161
+msgid "Auto (detected: {})"
+msgstr "Авто (детект: {})"
+
+#: __init__.py:1157
+msgid "Code page (Windows)"
+msgstr "Кодовая страница (Windows)"
+
+#: __init__.py:1152
+msgid "Color (ls --color=auto)"
+msgstr "Цвет (ls --color=auto)"
+
+#: __init__.py:25
+msgid "ExTerminal does not support Windows older than 7"
+msgstr "ExTerminalPlus не поддерживает Windows старше чем 7"
+
+#: __init__.py:1090
+msgid "ExTerminal: Configure_Zutty.md not found"
+msgstr "ExTerminalPlus: Configure_Zutty.md не найден"
+
+#: __init__.py:1121
+msgid "ExTerminal: Windows code page set to {}"
+msgstr "ExTerminalPlus: кодовая страница Windows установлена в {}"
+
+#: __init__.py:676
+msgid "ExTerminal: cannot launch terminal:\n{}\n{}"
+msgstr "ExTerminalPlus: невозможно запустить терминал:\n{}\n{}"
+
+#: __init__.py:1039
+msgid "ExTerminal: color = {} (new sessions)"
+msgstr "ExTerminalPlus: color = {} (new sessions)"
+
+#: __init__.py:1052
+msgid "ExTerminalPlus: header bar = {}"
+msgstr "ExTerminalPlus: header bar = {}"
+
+#: __init__.py:668
+msgid "ExTerminal: launched external terminal: {}"
+msgstr "ExTerminalPlus: запущен внешний терминал: {}"
+
+#: __init__.py:1024
+msgid "ExTerminal: shell set to {} (next terminal session)"
+msgstr "ExTerminalPlus: шелл установлен в {} (следующая сессия терминала)"
+
+#: __init__.py:1066
+msgid "ExTerminal: xrdb -merge ~/.Xresources applied (used at next zutty session)"
+msgstr "ExTerminalPlus: xrdb -merge ~/.Xresources применена (используется в следующей сессии zutty)"
+
+#: __init__.py:1069
+#: __init__.py:1071
+msgid "ExTerminal: xrdb failed: {}"
+msgstr "ExTerminalPlus: сбой xrdb: {}"
+
+#: __init__.py:1060
+msgid "ExTerminal: ~/.Xresources not found"
+msgstr "ExTerminalPlus: ~/.Xresources не найден"
+
+#: __init__.py:705
+msgid "More than {} terminals is not supported yet."
+msgstr "Больше чем {} терминала пока не поддерживается."
+
+#: __init__.py:1138
+msgid "Shell (Linux)"
+msgstr "Шелл (Linux)"
+
+#: __init__.py:1133
+msgid "Shell (Windows)"
+msgstr "Шелл (Windows)"
+
+#: __init__.py:1153
+msgid "Show terminal header bar"
+msgstr "Показывать заголовок терминала"
