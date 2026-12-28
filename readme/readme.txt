@@ -74,7 +74,10 @@ CONFIGURATION
 Configuration is via JSON file: settings/exterminal.json (legacy plugins.ini supported)
 
 [Boolean options - must be 0 or 1]
-  • colors          - enable terminal colors (disabled by default)
+  • colors          - enable terminal full color theme (disabled by default)
+    * Controls the complete color palette and theming system
+  • color           - enable basic ANSI color support (disabled by default)
+    * Controls minimal color features like ls --color=auto behavior
   • esc_focuses_editor - focus editor by pressing ESC key
   • show_caption    - show terminal header bar
   • themed          - use theme colors
