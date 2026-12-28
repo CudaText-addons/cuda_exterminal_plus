@@ -287,10 +287,10 @@ def _ensure_numbered_icon(base_path, number, active=False):
         return base_path
 
 ini = os.path.join(app_path(APP_DIR_SETTINGS), 'plugins.ini')
-section = 'exterminal'
+section = 'exterminal_plus'
 
 # Json config file in CudaText user profile directory
-json_cfg = os.path.join(app_path(APP_DIR_SETTINGS), 'exterminal.json')
+json_cfg = os.path.join(app_path(APP_DIR_SETTINGS), 'exterminal_plus.json')
 
 
 def _base_name(s):

@@ -5,7 +5,7 @@ Advantages over Terminal+ plugin:
 - `ExTerminal` tries to mimic real interactive terminal behaviour.
  That means that you can use apps like nano/vim/htop/python inside it.
 
-# Commands in "Plugins / ExTerminal" menu:
+# Commands in "Plugins / ExTerminalPlus" menu:
 
 - New terminal
 - Close all terminals
@@ -16,8 +16,8 @@ Advantages over Terminal+ plugin:
 
 # Configuration file
 
-Menu item "Options / Settings-plugins / ExTerminalPlus / Config" opens JSON config `settings/exterminal.json`.
-Legacy `plugins.ini` `[exterminal]` section is also read for backward compatibility.
+Menu item "Options / Settings-plugins / ExTerminalPlus / Config" opens JSON config `settings/exterminal_plus.json`.
+Legacy `plugins.ini` `[exterminal_plus]` section is also read for backward compatibility.
 
 Setting               | Possible values            | Description
 ----------------------|----------------------------|----------------------------
@@ -36,4 +36,4 @@ ctrl_v                | 0,1                        | enable Ctrl+V (paste) in te
 Notes for Windows:
 - Active console code page is detected via WinAPI `GetConsoleOutputCP()` (OEM code page).
 - `cmd.exe` can use OEM code pages like 850 or 866 (DOS Cyrillic, Russian locale) or UTF-8 65001.
-- Code page can be switched from the ExTerminal sidebar icon menu; the selection is saved to `exterminal.json` and applied to new terminals (and best-effort to the active terminal).
+- Code page can be switched from the ExTerminal sidebar icon menu; the selection is saved to `exterminal_plus.json` and applied to new terminals (and best-effort to the active terminal).
