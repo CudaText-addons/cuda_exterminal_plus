@@ -73,7 +73,24 @@ CONFIGURATION
 
 Configuration is via JSON file: settings/exterminal.json (legacy plugins.ini supported)
 
-[Boolean options - must be 0 or 1]
+```json
+{
+  "colors": true,
+  "esc_focuses_editor": false,
+  "show_caption": true,
+  "themed": true,
+  "ctrl_c": false,
+  "ctrl_x": false,
+  "ctrl_v": false,
+  "color": true,
+  "shell_unix": "bash",
+  "shell_macos": "bash",
+  "shell_windows": "cmd.exe",
+  "codepage_windows": "auto"
+}
+```
+
+[Boolean options - must be false or true]
   • colors          - enable terminal full color theme (disabled by default)
     * Controls the complete color palette and theming system
   • color           - enable basic ANSI color support (disabled by default)
@@ -110,7 +127,9 @@ From CudaText menu (Plugins / ExTerminalPlus):
 
 Sidebar icon right-click menu:
   • New terminal
+  ---
   • Close all terminals  (separator before and after)
+  ---
   • Shell selection (per OS)
   • Code page (Windows)
   • Configuration

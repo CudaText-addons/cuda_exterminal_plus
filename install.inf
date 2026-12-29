@@ -1,6 +1,6 @@
 [info]
 title=ExTerminalPlus
-desc=Mimics real interactive terminal behaviour. You can use console apps like nano/vim/etc. Resides in a bottom panel.
+desc=CudaText terminal plugin mimics real interactive terminal behaviour. You can use console apps like nano/vim/etc. Resides in a bottom panel.
 type=cudatext-plugin
 subdir=cuda_exterminal_plus
 homepage=https://github.com/CudaText-addons/cuda_exterminal_plus
