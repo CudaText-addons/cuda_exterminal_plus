@@ -441,8 +441,6 @@ class Command:
                 self.shell_mac = j.get('shell_macos', self.shell_mac)
                 self.shell_win = j.get('shell_windows', self.shell_win)
                 self.codepage_win = j.get('codepage_windows', self.codepage_win)
-            except Exception:
-                pass
 
         self.shell_unix = normalize_shell(self.shell_unix, SHELLS_UNIX_CHOICES, SHELL_UNIX)
         self.shell_win = normalize_shell(self.shell_win, SHELLS_WIN_CHOICES, SHELL_WIN)
