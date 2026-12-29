@@ -1,0 +1,75 @@
+why 0 is written here as STRING "0" ? why not 0 ?
+
+ctrl_c / themed / show_caption etc - why NOT BOOL true / false ?
+
+
+Based on the code analysis from earlier in the conversation, here's why JSON config stores boolean/int values as strings "0"/"1" instead of actual booleans:
+
+Why JSON Config Uses String "0"/"1"
+
+1. str_to_bool / bool_to_str Conversion Functions
+
+The plugin defines these conversion functions:
+
+def str_to_bool(s): return s=='1'    # String "1" -> True, otherwise False
+def bool_to_str(v): return '1' if v else '0'   # True -> "1", False -> "0"
+
+2. INI File Integration
+
+The INI file format natively uses string values. The code reads/write INI values as strings:
+
+opt_colors   = str_to_bool(ini_read(ini, section, 'colors', '0'))
+# Writes: ini_write(ini, section, 'colors',   bool_to_str(opt_colors))
+
+3. JSON Compatibility Layer
+
+When saving to JSON config, the plugin uses bool_to_str() to ensure consistent string format:
+
+# JSON config save
+j = {
+    'colors':   bool_to_str(opt_colors),
+    'color': bool_to_str(opt_color),
+    # ...
+}
+
+4. Cross-Format Consistency
+
+Using strings "0"/"1" ensures:
+
+- INI compatibility: INI files always use strings
+- JSON serialization: Consistent format avoids type mismatches
+- User editing: Users can manually edit exterminal.json and type either 0, 1, true, false, and it will work
+- Backward compatibility: Older config files with string values continue to work
+
+5. The Specific Values in the JSON
+
+The JSON config you showed:
+
+{
+  "colors": "0",
+  "esc_focuses_editor": "0",
+  "show_caption": "0",
+  "themed": "0",
+  "ctrl_c": "0",
+  "ctrl_x": "0",
+  "ctrl_v": "0",
+  "color": "0",
+  ...
+}
+
+These are stored as strings because:
+
+1. bool_to_str(False) returns "0"
+2. The JSON format uses string representation for all boolean-like values
+3. When loading, str_to_bool("0") returns False, str_to_bool("1") returns True
+
+Summary
+
+The string "0"/"1" format is the canonical representation used throughout the plugin:
+
+- INI files: native strings
+- JSON config: normalized to strings via bool_to_str()
+- Python booleans: converted via str_to_bool() at read time
+- This ensures ** seamless cross-format compatibility** without type conversion errors
+
+The design choice prioritizes consistent serialization across different storage formats (INI, JSON) and avoids potential issues with JSON's true/false boolean type not mapping cleanly to the plugin's internal representation.
