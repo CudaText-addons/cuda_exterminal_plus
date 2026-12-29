@@ -94,25 +94,19 @@ def _bottompanel_icon_index(icon_path):
         return -1
     if key in _bottompanel_icon_indices:
         return _bottompanel_icon_indices[key]
-    try:
-        if _bottompanel_imagelist is None:
-            _bottompanel_imagelist = app_proc(PROC_SIDEPANEL_GET_IMAGELIST, '')
-        idx = imagelist_proc(_bottompanel_imagelist, IMAGELIST_ADD, key)
-        if isinstance(idx, int) and idx >= 0:
-            _bottompanel_icon_indices[key] = idx
-            if DEBUG:
-                _log('cached bottompanel icon path={} index={}'.format(os.path.basename(key), idx))
-            return idx
-    except Exception:
-        pass
+    if _bottompanel_imagelist is None:
+        _bottompanel_imagelist = app_proc(PROC_SIDEPANEL_GET_IMAGELIST, '')
+    idx = imagelist_proc(_bottompanel_imagelist, IMAGELIST_ADD, key)
+    if isinstance(idx, int) and idx >= 0:
+        _bottompanel_icon_indices[key] = idx
+        if DEBUG:
+            _log('cached bottompanel icon path={} index={}'.format(os.path.basename(key), idx))
+        return idx
     return -1
 
 def _terminal_number(name):
     # 'ExTerminal 12' -> 12
-    try:
-        return int(str(name).rsplit(' ', 1)[-1])
-    except Exception:
-        return 0
+    return int(str(name).rsplit(' ', 1)[-1])
 
 def _icons_dir_for(base_path):
     # Generated/numbered icons live in <plugin>/icons.
@@ -140,10 +134,7 @@ def _log(s):
     # Log message to CudaText console/output if DEBUG is enabled
     if not DEBUG:
         return
-    try:
-        msg_status('[ExTerminal] ' + str(s))
-    except Exception:
-        pass
+    msg_status('[ExTerminal] ' + str(s))
 
 def _draw_terminal_badge(img, text, active=False, chevron=False, red_outline=False):
     """Draw a unified badge on terminal icon image (RGBA)."""
@@ -160,21 +151,14 @@ def _draw_terminal_badge(img, text, active=False, chevron=False, red_outline=Fal
         '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
     ]:
         if os.path.isfile(fp):
-            try:
-                font = ImageFont.truetype(fp, font_size)
-                break
-            except Exception:
-                pass
+            font = ImageFont.truetype(fp, font_size)
+            break
     if font is None:
         font = ImageFont.load_default()
     txt = str(text)
-    try:
-        bb = draw.textbbox((0, 0), txt, font=font)
-        tw, th = bb[2] - bb[0], bb[3] - bb[1]
-        tx_off, ty_off = bb[0], bb[1]
-    except Exception:
-        tw, th = draw.textsize(txt, font=font)
-        tx_off, ty_off = 0, 0
+    bb = draw.textbbox((0, 0), txt, font=font)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    tx_off, ty_off = bb[0], bb[1]
     pad_x = 2
     pad_y = 1
     bx1 = w - 1
@@ -213,10 +197,7 @@ def _ensure_numbered_icon(base_path, number, active=False):
     """
     if number is None:
         return base_path
-    try:
-        n = int(number)
-    except Exception:
-        return base_path
+    n = int(number)
     if n <= 0:
         # Never enumerate the start icon as a terminal badge.
         return fn_icon_start
@@ -262,32 +243,22 @@ def _ensure_numbered_icon(base_path, number, active=False):
     out = _numbered_icon_path(base_path, number, active=active)
     src = base_path
     # Use the state-specific base icon so active/inactive look matches their base.
-    try:
-        if active and os.path.isfile(fn_icon_active):
-            src = fn_icon_active
-        elif (not active) and os.path.isfile(fn_icon):
-            src = fn_icon
-    except Exception:
-        pass
+    if active and os.path.isfile(fn_icon_active):
+        src = fn_icon_active
+    elif (not active) and os.path.isfile(fn_icon):
+        src = fn_icon
     if not src or not os.path.isfile(src):
         return base_path
-    try:
-        from PIL import Image
-        os.makedirs(os.path.dirname(out), exist_ok=True)
-        img = Image.open(src).convert('RGBA')
-        # Only real terminals (1..N) are drawn here. Terminal 0/start is handled
-        # above by fn_icon_start and is never enumerated.
-        img = _draw_terminal_badge(img, str(number), active=active, chevron=False, red_outline=False)
-        img.save(out)
-        if DEBUG:
-            _log('icon-generated src={} out={}'.format(os.path.basename(src), os.path.basename(out)))
-        return out
-    except Exception:
-        # Last resort: return any existing candidate, else base.
-        for p in candidates:
-            if p and os.path.isfile(p):
-                return p
-        return base_path
+    from PIL import Image
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    img = Image.open(src).convert('RGBA')
+    # Only real terminals (1..N) are drawn here. Terminal 0/start is handled
+    # above by fn_icon_start and is never enumerated.
+    img = _draw_terminal_badge(img, str(number), active=active, chevron=False, red_outline=False)
+    img.save(out)
+    if DEBUG:
+        _log('icon-generated src={} out={}'.format(os.path.basename(src), os.path.basename(out)))
+    return out
 
 ini = os.path.join(app_path(APP_DIR_SETTINGS), 'plugins.ini')
 section = 'exterminal_plus'
