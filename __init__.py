@@ -262,6 +262,7 @@ def _ensure_numbered_icon(base_path, number, active=False):
 
 ini = os.path.join(app_path(APP_DIR_SETTINGS), 'plugins.ini')
 section = 'exterminal_plus'
+# Legacy INI config; cuda_exterminal_plus uses cuda_exterminal_plus.json config
 
 # Json config file in CudaText user profile directory
 json_cfg = os.path.join(app_path(APP_DIR_SETTINGS), 'cuda_exterminal_plus.json')
