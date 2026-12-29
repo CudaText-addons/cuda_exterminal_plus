@@ -1,7 +1,7 @@
 ExTerminal Plus Plugin for CudaText
 ============================
 
-Current Version: 2026.12.28
+Current Version: 2026.12.29
 Last Updated: December 2026
 
 Project Status: ACTIVE - All core features implemented and tested

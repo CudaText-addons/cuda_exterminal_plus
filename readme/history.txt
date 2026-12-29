@@ -1,3 +1,13 @@
+2026.12.29
++ move: all config options to cuda_exterminal_plus.json (thanks Alexey T.)
+- remove:  old .ini config support
+- remove: try/except wrappers to see errors more clearly (thanks Alexey T.)
+
+2026.12.28
++ rename: plugin to ExTerminalPlus
++ rename: plugin config file to cuda_exterminal_plus.json
+* small refactor
+
 2026.12.19
 + add: sidebar ExTerminal menu includes shell selection and Windows code page switch (Auto/850/866 CP-866 DOS Cyrillic/65001 UTF-8)
 + add: exterminal.json option "codepage_windows" (reflected by menu; auto detects OEM code page via GetConsoleOutputCP; Win10/11 default UTF-8, Win7/8 cmd.exe uses detected OEM like 866, PowerShell uses 65001)
