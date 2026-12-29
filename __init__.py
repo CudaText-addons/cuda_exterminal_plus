@@ -401,22 +401,12 @@ class Command:
         self._external_poll_timer_started = False
 
     def load_ops(self):
-        self.shell_unix = ini_read(ini, section, 'shell_unix', SHELL_UNIX)
-        self.shell_mac = ini_read(ini, section, 'shell_macos', SHELL_MAC)
-        self.shell_win = ini_read(ini, section, 'shell_windows', SHELL_WIN)
+        self.shell_unix = SHELL_UNIX
+        self.shell_mac = SHELL_MAC
+        self.shell_win = SHELL_WIN
         self.codepage_win = CODEPAGE_AUTO
 
         global opt_colors
-        global opt_esc_focuses_editor
-        global opt_show_caption
-        global opt_themed
-        global opt_ctrl_c
-        global opt_ctrl_x
-        global opt_ctrl_v
-        global opt_color
-        opt_colors   = str_to_bool(ini_read(ini, section, 'colors',   '0'))
-        opt_esc_focuses_editor = str_to_bool(ini_read(ini, section, 'esc_focuses_editor', '0'))
-        opt_show_caption = str_to_bool(ini_read(ini, section, 'show_caption', '0'))
         # Load json config if it exists (sole config source)
         if os.path.isfile(json_cfg):
             try:
@@ -448,18 +438,6 @@ class Command:
             self.shell_str = self.shell_mac if IS_MAC else self.shell_unix
 
     def save_ops(self, only_size=False):
-        ini_write(ini, section, 'shell_windows', self.shell_win)
-        ini_write(ini, section, 'shell_unix', self.shell_unix)
-        ini_write(ini, section, 'shell_macos', self.shell_mac)
-        ini_write(ini, section, 'colors',   bool_to_str(opt_colors))
-        ini_write(ini, section, 'esc_focuses_editor', bool_to_str(opt_esc_focuses_editor))
-        ini_write(ini, section, 'show_caption', bool_to_str(opt_show_caption))
-        ini_write(ini, section, 'themed', bool_to_str(opt_themed))
-        ini_write(ini, section, 'ctrl_c', bool_to_str(opt_ctrl_c))
-        ini_write(ini, section, 'ctrl_x', bool_to_str(opt_ctrl_x))
-        ini_write(ini, section, 'ctrl_v', bool_to_str(opt_ctrl_v))
-        ini_write(ini, section, 'color', bool_to_str(opt_color))
-
         # Save json config
         j = {
             'colors':   bool_to_str(opt_colors),
