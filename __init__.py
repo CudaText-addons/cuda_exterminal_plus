@@ -417,13 +417,7 @@ class Command:
         opt_colors   = str_to_bool(ini_read(ini, section, 'colors',   '0'))
         opt_esc_focuses_editor = str_to_bool(ini_read(ini, section, 'esc_focuses_editor', '0'))
         opt_show_caption = str_to_bool(ini_read(ini, section, 'show_caption', '0'))
-        opt_themed = str_to_bool(ini_read(ini, section, 'themed', '0'))
-        opt_ctrl_c = str_to_bool(ini_read(ini, section, 'ctrl_c', '0'))
-        opt_ctrl_x = str_to_bool(ini_read(ini, section, 'ctrl_x', '0'))
-        opt_ctrl_v = str_to_bool(ini_read(ini, section, 'ctrl_v', '0'))
-        opt_color = str_to_bool(ini_read(ini, section, 'color', '0'))
-
-        # Load json config if it exists (takes priority over ini)
+        # Load json config if it exists (sole config source)
         if os.path.isfile(json_cfg):
             try:
                 with open(json_cfg, encoding='utf-8') as f:
