@@ -251,11 +251,11 @@ class TestExTerminalHelpers(unittest.TestCase):
         self.assertTrue(self.mod.str_to_bool('1'))
         self.assertFalse(self.mod.str_to_bool('0'))
         self.assertFalse(self.mod.str_to_bool(''))
-        self.assertFalse(self.mod.str_to_bool('true'))
+        self.assertTrue(self.mod.str_to_bool('true'))
 
     def test_bool_to_str(self):
-        self.assertEqual(self.mod.bool_to_str(True), '1')
-        self.assertEqual(self.mod.bool_to_str(False), '0')
+        self.assertEqual(self.mod.bool_to_str(True), 'true')
+        self.assertEqual(self.mod.bool_to_str(False), 'false')
 
     def test_terminal_number(self):
         self.assertEqual(self.mod._terminal_number('ExTerminal 1'), 1)

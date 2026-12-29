@@ -59,10 +59,13 @@ opt_ctrl_v = False
 opt_color = False
 
 def str_to_bool(s):
-    return s == '1'
+    """Accept '1', '0', 'true', 'false' (case-insensitive)."""
+    if s is None:
+        return False
+    return str(s).lower() in ('1', 'true')
 
 def bool_to_str(v):
-    return '1' if v else '0'
+    return 'true' if v else 'false'
 
 
 fn_icon = os.path.join(os.path.dirname(__file__), 'ex_terminal.png')
