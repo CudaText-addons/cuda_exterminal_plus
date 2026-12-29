@@ -465,18 +465,9 @@ class Command:
 
     def _hide_bottom_panel(self):
         """Hide the whole bottom panel so no empty terminal area remains."""
-        try:
-            ed.cmd(cmds.cmd_HideBottomPanel)
-        except Exception:
-            pass
-        try:
-            ed.focus()
-        except Exception:
-            pass
-        try:
-            ed.cmd(cmds.cmd_RepaintEditor)
-        except Exception:
-            pass
+        ed.cmd(cmds.cmd_HideBottomPanel)
+        ed.focus()
+        ed.cmd(cmds.cmd_RepaintEditor)
 
     def open(self):
         if not os_ok:
